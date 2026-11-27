@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Roadmap and progress of the GTA V × Assetto Corsa project: Assetto Corsa physics and force feedback in Los Santos.">
+<title>GTA V × Assetto Corsa Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500;0,700;0,900;1,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0a1a;--bg2:#161126;--line:#2c2445;--ink:#f6f3ff;--soft:#b9b0d4;--pink:#e0218a;--red:#ff3b30;--yel:#ffd23f;--asph:#24202f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+a{color:var(--yel)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#1b0b33 0%,#3a0d45 45%,#7a1748 75%,#c2410c 100%);padding-bottom:0}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative}
+.title{padding-bottom:clamp(120px,16vw,200px)}
+h1{font-size:clamp(38px,6vw,64px);font-weight:900;font-style:italic;text-shadow:0 5px 0 var(--pink),0 10px 30px #0008}
+h1 .ac{color:var(--red);text-shadow:0 5px 0 #5a0000,0 10px 30px #0008}
+h1 .x{color:var(--yel);text-shadow:none;font-size:.75em}
+.lead{font-size:18px;margin:22px 0 10px;max-width:30em;color:#fff}
+.upd{display:inline-block;background:var(--yel);color:#111;font-weight:600;font-size:14px;padding:5px 12px;border-radius:6px}
+.road{position:relative;background:var(--asph);border-top:4px solid #3b3550;padding:0 max(5vw,16px);margin-inline:calc(-1*max(5vw,16px,env(safe-area-inset-left,0px)))}
+.road::before{content:"";position:absolute;left:0;right:0;top:38px;height:4px;background:repeating-linear-gradient(90deg,var(--yel) 0 34px,transparent 34px 64px);opacity:.85}
+.stops{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:20px 0 26px;position:relative}
+.stop{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.pin{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;background:var(--bg2);border:3px solid var(--line);color:var(--soft);position:relative;z-index:1}
+.done .pin{background:var(--pink);border-color:#ff6fbd;color:#fff}
+.now .pin{background:var(--yel);border-color:#fff3b0;color:#111;box-shadow:0 0 0 6px #ffd23f40}
+.stop>div:last-child{display:flex;flex-direction:column;gap:2px}
+.stop b{font-family:"Inter Tight";font-size:16px;line-height:1.2}
+.stop span{font-size:13px;color:var(--soft)}
+.now b{color:var(--yel)}
+.car{position:absolute;top:-30px;width:54px;height:24px;left:50%;transform:translateX(-50%)}
+.now{position:relative}
+h2{font-size:clamp(30px,4vw,42px);font-weight:900;margin-bottom:8px}
+.sub{color:var(--soft);margin:0 0 26px;max-width:40em}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h3{font-size:24px;font-weight:900;margin:10px 0 6px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px}
+.t-now{background:var(--yel);color:#111}.t-next{background:var(--pink);color:#fff}.t-later{background:#3b3550;color:#fff}
+.card p{margin:0 0 12px;color:var(--soft)}
+ul.chk{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ul.chk li{display:flex;gap:10px;align-items:baseline}
+ul.chk li::before{content:"";flex:none;width:14px;height:14px;border-radius:4px;border:2px solid var(--line);transform:translateY(2px)}
+ul.chk li.ok::before{background:var(--pink);border-color:var(--pink)}
+ul.chk li.test::before{background:linear-gradient(90deg,var(--yel) 50%,transparent 50%);border-color:var(--yel)}
+.card h4{font:600 13px/1.3 Inter,sans-serif;color:var(--soft);margin:16px 0 8px}
+.note{font-size:14px;color:var(--soft);margin:14px 0 0!important;padding-top:12px;border-top:1px solid var(--line)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin:-12px 0 22px}
+.key span{display:inline-flex;gap:6px;align-items:center}
+.key i{width:12px;height:12px;border-radius:3px;border:2px solid var(--line)}
+.key i.ok{background:var(--pink);border-color:var(--pink)}
+.key i.test{background:linear-gradient(90deg,var(--yel) 50%,transparent 50%);border-color:var(--yel)}
+.pace{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:26px;background:linear-gradient(90deg,#3a0d45,var(--bg2));border:1px solid var(--line);border-radius:12px;padding:20px 24px}
+.pace svg{width:56px;height:56px}
+.pace p{margin:0}
+.pace strong{color:var(--yel)}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.changes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px}
+.grp h3{font-size:20px;font-weight:700;color:var(--yel);padding-bottom:8px;border-bottom:2px solid var(--pink);margin-bottom:10px}
+.grp ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.grp li::marker{color:var(--pink)}
+.foot{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline;justify-content:space-between}
+.foot p{margin:0;color:var(--soft)}
+@media(max-width:900px){.phases,.changes{grid-template-columns:repeat(2,minmax(0,1fr))}.phases .card:last-child{grid-column:1/-1}}
+@media(max-width:640px){
+.phases,.changes{grid-template-columns:minmax(0,1fr)}
+.title{padding-bottom:90px}
+.road::before{display:none}
+.stops{grid-template-columns:minmax(0,1fr);gap:0;padding:18px 0 22px}
+.stops::before{content:"";position:absolute;left:18px;top:30px;bottom:40px;width:4px;background:repeating-linear-gradient(180deg,var(--yel) 0 20px,transparent 20px 38px);opacity:.85}
+.stop{flex-direction:row;text-align:left;align-items:center;gap:14px;padding:8px 0}
+.stop div{display:flex;flex-direction:column}
+.car{display:none}
+.pace{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+<svg class="scene" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset=".55" stop-color="#ff5e3a"/><stop offset="1" stop-color="#e0218a"/></linearGradient>
+<mask id="cut"><rect width="1600" height="700" fill="#fff"/><g id="gaps"></g></mask>
+</defs>
+<circle cx="1180" cy="430" r="250" fill="url(#sun)" mask="url(#cut)" opacity=".95"/>
+<path d="M0 560 C180 470 300 520 430 470 C560 420 650 500 780 470 C930 430 1010 360 1160 420 C1300 470 1420 410 1600 450 L1600 700 L0 700Z" fill="#2a0f3a"/>
+<path d="M0 610 C200 560 360 600 520 570 C700 535 820 600 1000 575 C1180 550 1320 600 1600 570 L1600 700 L0 700Z" fill="#170a26"/>
+<g id="palms" fill="#0d0716"></g>
+</svg>
+<div class="wrap title">
+<h1>GTA V <span class="x">×</span> <span class="ac">Assetto Corsa</span></h1>
+<p class="lead">Assetto Corsa's driving physics and force feedback, in GTA V's Los Santos. This page shows what's done, what I'm working on and what's next.</p>
+<span class="upd">Last updated 27 November 2026</span>
+</div>
+<div class="road" role="list" aria-label="Roadmap">
+<div class="stops">
+<div class="stop done" role="listitem"><div class="pin">✓</div><div><b>First drive</b><span>AC physics in Los Santos</span></div></div>
+<div class="stop done" role="listitem"><div class="pin">✓</div><div><b>Full map</b><span>All of Los Santos drivable</span></div></div>
+<div class="stop done" role="listitem"><div class="pin">✓</div><div><b>First video</b><span>Stable build shown</span></div></div>
+<div class="stop now" role="listitem">
+<svg class="car" viewBox="0 0 54 24" aria-hidden="true"><path d="M4 18 L6 11 L16 9 L22 3 L36 3 L44 10 L50 12 L51 18Z" fill="#ff3b30"/><path d="M23 5 L34 5 L40 10 L19 10Z" fill="#1b0b33"/><circle cx="14" cy="19" r="4.5" fill="#111" stroke="#ffd23f" stroke-width="2"/><circle cx="41" cy="19" r="4.5" fill="#111" stroke="#ffd23f" stroke-width="2"/></svg>
+<div class="pin">4</div><div><b>Testing &amp; improving</b><span>Working on it now</span></div></div>
+<div class="stop" role="listitem"><div class="pin">5</div><div><b>First release</b><span>Download</span></div></div>
+<div class="stop" role="listitem"><div class="pin">6</div><div><b>VR</b><span>Play in a headset</span></div></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Roadmap</h2>
+<p class="sub">Two big goals: get a first version into people's hands, then VR. After that, updates based on your feedback.</p>
+<div class="key"><span><i class="ok"></i>Done</span><span><i class="test"></i>Built, being tested</span><span><i></i>To do</span></div>
+<div class="phases">
+<article class="card">
+<span class="tag t-now">Now</span>
+<h3>Testing &amp; improving</h3>
+<p>Driving it a lot, fixing what comes up and adding what's missing.</p>
+<h4>Done recently</h4>
+<ul class="chk">
+<li class="ok">Memory use down from about 16 GB to 0.5 GB</li>
+<li class="ok">T-bones, side-swipes and wheel clips feel right</li>
+<li class="ok">Poles, fences and gates break properly</li>
+<li class="ok">Look back while driving</li>
+</ul>
+<h4>Working on now</h4>
+<ul class="chk">
+<li class="test">Steering: GTA's wheels matching yours all the way to full lock</li>
+<li class="test">Rev needle exactly right on every car</li>
+<li class="test">Harder police chases and races</li>
+<li class="test">Lighter pushing of cars, faster vans and trucks</li>
+<li>One-click installer tested on a clean PC</li>
+</ul>
+<p class="note">This list changes as testing turns up new bugs and ideas. That's normal before a release: the more gets found now, the fewer you'll run into.</p>
+</article>
+<article class="card">
+<span class="tag t-next">Next</span>
+<h3>First release</h3>
+<p>The first downloadable version, with an installer and a short setup guide.</p>
+<ul class="chk">
+<li>Download page and setup guide</li>
+<li>Announcement on YouTube and Reddit</li>
+<li>Collecting bug reports and feedback</li>
+</ul>
+</article>
+<article class="card">
+<span class="tag t-later">After release</span>
+<h3>VR support</h3>
+<p>The most requested feature so far: driving through Los Santos in a VR headset.</p>
+<ul class="chk">
+<li>VR working in first person</li>
+<li>Comfort and performance tuning</li>
+<li>Updates based on your feedback</li>
+</ul>
+</article>
+</div>
+<div class="pace">
+<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="none" stroke="#ffd23f" stroke-width="4"/><path d="M28 14 V28 L37 34" fill="none" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/></svg>
+<p><strong>About the pace:</strong> I build this in my spare time next to a full-time job. Some weeks move fast, others slower, and a few quiet days on my work week don't mean the project stopped. I don't put dates on milestones: each one is done when it works properly.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+<h2>New since the first video</h2>
+<p class="sub">Everything that changed after the YouTube video, grouped by topic.</p>
+<div class="changes">
+<div class="grp"><h3>Steering</h3><ul>
+<li>GTA's front wheels follow your wheel evenly</li>
+<li>No more full lock too early or barely turning</li>
+<li>Drift cars get a matching steering lock</li></ul></div>
+<div class="grp"><h3>Dashboard</h3><ul>
+<li>GTA's rev needle and speedometer show the AC car's real rpm and speed</li>
+<li>Each car's rev dial is set once and remembered</li></ul></div>
+<div class="grp"><h3>Police chases</h3><ul>
+<li>Pursuit cars that ram, box you in and keep up with fast cars</li>
+<li>Helicopters and roadblocks at 4 stars</li>
+<li>Escape them or get busted</li></ul></div>
+<div class="grp"><h3>Races</h3><ul>
+<li>Harder opponents that fight back when behind you</li>
+<li>Opponents follow the GPS line</li>
+<li>Teleport to a route's start, new race menu look</li></ul></div>
+<div class="grp"><h3>Crashes &amp; traffic</h3><ul>
+<li>Gentler glancing hits, no huge spins from clipped wheels</li>
+<li>Cars scraping along each other drag and turn</li>
+<li>Pushing cars and knocked-over fences feels right</li></ul></div>
+<div class="grp"><h3>Vehicles &amp; settings</h3><ul>
+<li>Vans, trucks and buses get real weight and top speed</li>
+<li>Reorganised settings menu, traffic and pedestrian sliders</li>
+<li>Brake lights, warm tyres option, drift best saves properly</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap foot">
+<p>Updates and new videos: <a href="https://www.youtube.com/@hebe_007">@hebe_007 on YouTube</a> and <a href="https://www.reddit.com/user/Hebe007/">u/Hebe007 on Reddit</a>.</p>
+<p>Single-player / offline only.</p>
+</div>
+</section>
+
+<script>
+{
+const ns="http://www.w3.org/2000/svg";
+const gaps=document.getElementById("gaps");
+for(let i=0;i<9;i++){const r=document.createElementNS(ns,"rect");r.setAttribute("x","900");r.setAttribute("y",String(300+i*26));r.setAttribute("width","600");r.setAttribute("height",String(4+i*1.4));r.setAttribute("fill","#000");gaps.appendChild(r);}
+const palms=document.getElementById("palms");
+const spots=[[140,560,1],[260,545,.8],[620,520,.9],[1450,500,1.1],[1540,515,.8]];
+const palm=(x,y,s)=>{let d=`M${x-3*s} ${y} Q${x+6*s} ${y-90*s} ${x+2*s} ${y-170*s} L${x+8*s} ${y-170*s} Q${x+14*s} ${y-90*s} ${x+5*s} ${y}Z`;
+const tx=x+5*s,ty=y-170*s;
+for(const a of [-160,-120,-60,-20,15,-90]){const r=a*Math.PI/180,ex=tx+Math.cos(r)*70*s,ey=ty+Math.sin(r)*40*s+30*s,cx=tx+Math.cos(r)*40*s,cy=ty+Math.sin(r)*40*s-12*s;
+d+=` M${tx} ${ty} Q${cx} ${cy} ${ex} ${ey} Q${cx} ${cy+10*s} ${tx} ${ty+4*s}Z`;}
+return d;};
+const p=document.createElementNS(ns,"path");p.setAttribute("d",spots.map(a=>palm(...a)).join(" "));palms.appendChild(p);
+}
+</script>
+
+</body>
+</html>
