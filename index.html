@@ -93,21 +93,29 @@ ul.chk li.test::before{background:linear-gradient(90deg,var(--yel) 50%,transpare
 .day ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15px}
 .day li::marker{color:var(--pink)}
 @media(max-width:640px){.day{grid-template-columns:minmax(0,1fr)}}
+
+.card{background:linear-gradient(180deg,#1b1430,#140f24);border-color:#342a52;border-radius:14px;padding:24px}
+.card h3{font-size:26px}
+.grp h3{border-bottom-color:#e0218a99}
 </style>
 </head>
 <body>
 
 <section class="band hero">
 <svg class="scene" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs>
-<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset=".55" stop-color="#ff5e3a"/><stop offset="1" stop-color="#e0218a"/></linearGradient>
-<mask id="cut"><rect width="1600" height="700" fill="#fff"/><g id="gaps"></g></mask>
-</defs>
-<circle cx="1180" cy="430" r="250" fill="url(#sun)" mask="url(#cut)" opacity=".95"/>
-<path d="M0 560 C180 470 300 520 430 470 C560 420 650 500 780 470 C930 430 1010 360 1160 420 C1300 470 1420 410 1600 450 L1600 700 L0 700Z" fill="#2a0f3a"/>
-<path d="M0 610 C200 560 360 600 520 570 C700 535 820 600 1000 575 C1180 550 1320 600 1600 570 L1600 700 L0 700Z" fill="#170a26"/>
-<g id="palms" fill="#0d0716"></g>
-</svg>
+    <defs>
+      <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff3b6b"/></linearGradient>
+      <clipPath id="sunclip"><circle cx="1120" cy="470" r="150"/></clipPath>
+    </defs>
+    <g clip-path="url(#sunclip)">
+      <rect x="960" y="310" width="320" height="320" fill="url(#sun)"/>
+      <g fill="#7a1748" id="stripes"></g>
+    </g>
+    <g id="sky" fill="#2a0c3a"></g>
+    <g id="city" fill="#170a26"></g>
+    <g id="palms" fill="#0d0716"></g>
+    <rect x="0" y="640" width="1600" height="60" fill="#24202f"/>
+  </svg>
 <div class="wrap title">
 <h1>GTA V <span class="x">×</span> <span class="ac">Assetto Corsa</span></h1>
 <p class="lead">Assetto Corsa's driving physics and force feedback, in GTA V's Los Santos. This page shows what's done, what I'm working on and what's next.</p>
@@ -154,7 +162,9 @@ ul.chk li.test::before{background:linear-gradient(90deg,var(--yel) 50%,transpare
 <li class="test">Off-road reworked: dirt roads drive like loose gravel, grass and sand with their own feel, smoother terrain</li>
 <li class="test">Bridges and tunnels: no more joints that throw you up or stop you dead</li>
 <li class="test">Speed effects: motion blur and a light road shake so speed looks as fast as it is</li>
-<li>One-click installer tested on a clean PC</li>
+<li>Option: the GTA car looks like your AC car</li>
+<li>Tidier settings menu: sections you open yourself</li>
+<li>One-click installer brought up to date and tested on a clean PC</li>
 </ul>
 <p class="note">This list changes as testing turns up new bugs and ideas. That's normal before a release: the more gets found now, the fewer you'll run into.</p>
 </article>
@@ -163,7 +173,7 @@ ul.chk li.test::before{background:linear-gradient(90deg,var(--yel) 50%,transpare
 <h3>First release</h3>
 <p>The first downloadable version, with an installer and a short setup guide.</p>
 <ul class="chk">
-<li>Download page and setup guide</li>
+<li class="test">Download page and setup guide (first draft ready)</li>
 <li>Announcement on YouTube and Reddit</li>
 <li>Collecting bug reports and feedback</li>
 </ul>
@@ -247,17 +257,30 @@ ul.chk li.test::before{background:linear-gradient(90deg,var(--yel) 50%,transpare
 
 <script>
 {
-const ns="http://www.w3.org/2000/svg";
-const gaps=document.getElementById("gaps");
-for(let i=0;i<9;i++){const r=document.createElementNS(ns,"rect");r.setAttribute("x","900");r.setAttribute("y",String(300+i*26));r.setAttribute("width","600");r.setAttribute("height",String(4+i*1.4));r.setAttribute("fill","#000");gaps.appendChild(r);}
-const palms=document.getElementById("palms");
-const spots=[[140,560,1],[260,545,.8],[620,520,.9],[1450,500,1.1],[1540,515,.8]];
-const palm=(x,y,s)=>{let d=`M${x-3*s} ${y} Q${x+6*s} ${y-90*s} ${x+2*s} ${y-170*s} L${x+8*s} ${y-170*s} Q${x+14*s} ${y-90*s} ${x+5*s} ${y}Z`;
-const tx=x+5*s,ty=y-170*s;
-for(const a of [-160,-120,-60,-20,15,-90]){const r=a*Math.PI/180,ex=tx+Math.cos(r)*70*s,ey=ty+Math.sin(r)*40*s+30*s,cx=tx+Math.cos(r)*40*s,cy=ty+Math.sin(r)*40*s-12*s;
-d+=` M${tx} ${ty} Q${cx} ${cy} ${ex} ${ey} Q${cx} ${cy+10*s} ${tx} ${ty+4*s}Z`;}
-return d;};
-const p=document.createElementNS(ns,"path");p.setAttribute("d",spots.map(a=>palm(...a)).join(" "));palms.appendChild(p);
+  const ns = "http://www.w3.org/2000/svg";
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const stripes = document.getElementById("stripes");
+  stripes.innerHTML = [0,1,2,3,4,5].map(i => `<rect x="960" y="${470 + i * 22}" width="320" height="${4 + i * 1.6}"/>`).join("");
+  const sky = document.getElementById("sky");
+  let x = 0, far = "";
+  while (x < 1600) { const w = 40 + rnd() * 70, h = 60 + rnd() * 130; far += `<rect x="${x}" y="${640 - h - 40}" width="${w}" height="${h + 40}"/>`; x += w + 6; }
+  sky.innerHTML = far;
+  const city = document.getElementById("city");
+  x = 0; let near = "";
+  while (x < 1600) {
+    const w = 50 + rnd() * 90, h = 50 + rnd() * 200;
+    near += `<rect x="${x}" y="${640 - h}" width="${w}" height="${h}"/>`;
+    if (h > 180 && rnd() > .5) near += `<rect x="${x + w / 2 - 2}" y="${640 - h - 30}" width="4" height="30"/>`;
+    x += w + 4;
+  }
+  city.innerHTML = near;
+  const palm = (px, s) => {
+    let g = `<g transform="translate(${px} 640) scale(${s})"><path d="M-4 0 C-2 -60 6 -120 2 -170 L8 -170 C12 -120 6 -60 4 0Z"/>`;
+    for (let a = -150; a <= -30; a += 30) g += `<path transform="translate(5 -170) rotate(${a})" d="M0 0 C30 -14 60 -8 80 12 C55 2 30 2 0 6Z"/>`;
+    return g + "</g>";
+  };
+  document.getElementById("palms").innerHTML = [palm(120, 1.2), palm(230, .9), palm(1420, 1.3), palm(1530, 1)].join("");
 }
 </script>
 
