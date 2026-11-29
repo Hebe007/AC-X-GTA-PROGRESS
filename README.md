@@ -1,6 +1,6 @@
-# GTA V × Assetto Corsa: progress
+# Los Setto: progress
 
-Roadmap and updates for my project that brings Assetto Corsa's driving physics and force feedback into GTA V's Los Santos.
+Roadmap and updates for Los Setto, my project that brings Assetto Corsa's driving physics and force feedback into GTA V's Los Santos.
 
 **Live page:** https://hebe007.github.io/AC-X-GTA-PROGRESS/
 
