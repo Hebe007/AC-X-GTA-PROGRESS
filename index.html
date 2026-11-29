@@ -276,15 +276,43 @@ ul.chk li.test::before{background:linear-gradient(90deg,var(--yel) 50%,transpare
   stripes.innerHTML = [0,1,2,3,4,5].map(i => `<rect x="960" y="${470 + i * 22}" width="320" height="${4 + i * 1.6}"/>`).join("");
   const sky = document.getElementById("sky");
   let x = 0, far = "";
-  while (x < 1600) { const w = 40 + rnd() * 70, h = 60 + rnd() * 130; far += `<rect x="${x}" y="${640 - h - 40}" width="${w}" height="${h + 40}"/>`; x += w + 6; }
+  while (x < 1600) {
+    const w = 40 + rnd() * 70, h = 70 + rnd() * 150, top = 600 - h;
+    far += rnd() > .7 ? `<polygon points="${x},640 ${x},${top + 18} ${x + w / 2},${top} ${x + w},${top + 18} ${x + w},640"/>` : `<rect x="${x}" y="${top}" width="${w}" height="${h + 40}"/>`;
+    x += w + 6;
+  }
   sky.innerHTML = far;
   const city = document.getElementById("city");
+  const win = (bx, by, bw, bh) => {
+    let o = "";
+    for (let wy = by + 12; wy < 628; wy += 15) for (let wx = bx + 8; wx < bx + bw - 10; wx += 12) {
+      const r = rnd();
+      if (r < .22) o += `<rect x="${wx.toFixed(1)}" y="${wy}" width="5" height="7" fill="#ffb347" opacity="${(.35 + r * 2).toFixed(2)}"/>`;
+      else if (r < .6) o += `<rect x="${wx.toFixed(1)}" y="${wy}" width="5" height="7" fill="#2a1540"/>`;
+    }
+    return o;
+  };
+  const tower = (tx, tw, th) => {
+    const top = 640 - th;
+    let o = `<polygon points="${tx},640 ${tx},${top + 26} ${tx + tw},${top} ${tx + tw},640"/>`;
+    o += `<rect x="${tx + tw - 3}" y="${top - 36}" width="3" height="36"/>`;
+    return o + win(tx, top + 26, tw, th - 26);
+  };
   x = 0; let near = "";
   while (x < 1600) {
-    const w = 50 + rnd() * 90, h = 50 + rnd() * 200;
-    near += `<rect x="${x}" y="${640 - h}" width="${w}" height="${h}"/>`;
-    if (h > 180 && rnd() > .5) near += `<rect x="${x + w / 2 - 2}" y="${640 - h - 30}" width="4" height="30"/>`;
-    x += w + 4;
+    const w = 55 + rnd() * 85, h = 60 + rnd() * 190, top = 640 - h, kind = rnd();
+    if (x > 640 && x < 760) { near += tower(x, 92, 330); x += 96; continue; }
+    if (kind < .3 && h > 120) {
+      const sw = w * .62, sx = x + (w - sw) / 2;
+      near += `<rect x="${x}" y="${top + 40}" width="${w}" height="${h - 40}"/><rect x="${sx}" y="${top}" width="${sw}" height="41"/>`;
+      near += win(x, top + 40, w, h - 40) + win(sx, top, sw, 30);
+    } else if (kind < .45) {
+      near += `<polygon points="${x},640 ${x},${top + 16} ${x + w},${top} ${x + w},640"/>` + win(x, top + 16, w, h - 16);
+    } else {
+      near += `<rect x="${x}" y="${top}" width="${w}" height="${h}"/><rect x="${x + w * .2}" y="${top - 8}" width="${w * .3}" height="8"/>` + win(x, top, w, h);
+    }
+    if (h > 170 && rnd() > .5) near += `<rect x="${x + w / 2 - 2}" y="${top - 34}" width="4" height="26"/>`;
+    x += w + 5;
   }
   city.innerHTML = near;
   const palm = (px, s) => {
