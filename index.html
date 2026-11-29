@@ -36,7 +36,7 @@ h1 .x{color:var(--yel);text-shadow:none;font-size:.75em}
 .stop b{font-family:"Inter Tight";font-size:16px;line-height:1.2}
 .stop span{font-size:13px;color:var(--soft)}
 .now b{color:var(--yel)}
-.car{position:absolute;top:-30px;width:54px;height:24px;left:50%;transform:translateX(-50%)}
+.car{position:absolute;top:-30px;width:54px;height:24px;left:50%;transform:translateX(-50%) scaleX(-1)}
 .now{position:relative}
 h2{font-size:clamp(30px,4vw,42px);font-weight:900;margin-bottom:8px}
 .sub{color:var(--soft);margin:0 0 26px;max-width:40em}
@@ -131,7 +131,7 @@ ul.chk li.test::before{background:linear-gradient(90deg,var(--yel) 50%,transpare
 <div class="stop done" role="listitem"><div class="pin">✓</div><div><b>Full map</b><span>All of Los Santos drivable</span></div></div>
 <div class="stop done" role="listitem"><div class="pin">✓</div><div><b>First video</b><span>Stable build shown</span></div></div>
 <div class="stop now" role="listitem">
-<svg class="car" viewBox="0 0 54 24" aria-hidden="true"><path d="M4 18 L6 11 L16 9 L22 3 L36 3 L44 10 L50 12 L51 18Z" fill="#ff3b30"/><path d="M23 5 L34 5 L40 10 L19 10Z" fill="#1b0b33"/><circle cx="14" cy="19" r="4.5" fill="#111" stroke="#ffd23f" stroke-width="2"/><circle cx="41" cy="19" r="4.5" fill="#111" stroke="#ffd23f" stroke-width="2"/></svg>
+<svg class="car" viewBox="0 0 54 24" aria-hidden="true"><path d="M4 18 L6 11 L16 9 L22 3 L36 3 L44 10 L50 12 L51 18Z" fill="#ff3b30"/><path d="M23 5 L34 5 L40 10 L19 10Z" fill="#1b0b33"/><circle cx="14" cy="19" r="4.5" fill="#111" stroke="#ffd23f" stroke-width="2"/><circle cx="41" cy="19" r="4.5" fill="#111" stroke="#ffd23f" stroke-width="2"/><rect x="4.5" y="12" width="4" height="2.6" rx="1" fill="#ffd23f"/><rect x="47.5" y="13" width="3" height="2.4" rx="1" fill="#7a0000"/></svg>
 <div class="pin">4</div><div><b>Testing &amp; improving</b><span>Working on it now</span></div></div>
 <div class="stop" role="listitem"><div class="pin">5</div><div><b>First release</b><span>Download</span></div></div>
 <div class="stop" role="listitem"><div class="pin">6</div><div><b>VR</b><span>Play in a headset</span></div></div>
