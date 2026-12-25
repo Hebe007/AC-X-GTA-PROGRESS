@@ -122,7 +122,7 @@ ul.chk li.test::before{background:linear-gradient(90deg,var(--yel) 50%,transpare
 <div class="wrap title">
 <h1>Los Setto</h1>
 <p class="lead">Assetto Corsa's driving physics and force feedback, in GTA V's Los Santos. This page shows what's done, what I'm working on and what's next.</p>
-<span class="upd">Last updated 4 December 2026</span>
+<span class="upd">Last updated 25 December 2026</span>
 </div>
 <div class="road" role="list" aria-label="Roadmap">
 <div class="stops">
@@ -132,7 +132,7 @@ ul.chk li.test::before{background:linear-gradient(90deg,var(--yel) 50%,transpare
 <div class="stop now" role="listitem">
 <svg class="car" viewBox="0 0 54 24" aria-hidden="true"><path d="M4 18 L6 11 L16 9 L22 3 L36 3 L44 10 L50 12 L51 18Z" fill="#ff3b30"/><path d="M23 5 L34 5 L40 10 L19 10Z" fill="#1b0b33"/><circle cx="14" cy="19" r="4.5" fill="#111" stroke="#ffd23f" stroke-width="2"/><circle cx="41" cy="19" r="4.5" fill="#111" stroke="#ffd23f" stroke-width="2"/><rect x="4.5" y="12" width="4" height="2.6" rx="1" fill="#ffd23f"/><rect x="47.5" y="13" width="3" height="2.4" rx="1" fill="#7a0000"/></svg>
 <div class="pin">4</div><div><b>Testing &amp; improving</b><span>Working on it now</span></div></div>
-<div class="stop" role="listitem"><div class="pin">5</div><div><b>First release</b><span>Download</span></div></div>
+<div class="stop" role="listitem"><div class="pin">5</div><div><b>First release</b><span>Free and open source</span></div></div>
 <div class="stop" role="listitem"><div class="pin">6</div><div><b>VR</b><span>Play in a headset</span></div></div>
 </div>
 </div>
@@ -168,23 +168,25 @@ ul.chk li.test::before{background:linear-gradient(90deg,var(--yel) 50%,transpare
 <li class="ok">Police that keep up with fast cars and across fields, box you in and set up roadblocks; 5 stars can wreck you</li>
 <li class="ok">Speed effects: blur and road shake, a speed-boost look, and a first-person view that widens with speed</li>
 <li class="ok">Crashes with traffic: T-bones spin you, head-ons and trucks hit like they should</li>
+<li class="ok">Races: opponents that see the traffic around them and never stop for nothing</li>
 </ul>
 <h4>Working on now</h4>
 <ul class="chk">
-<li class="test">Races: opponents that see the traffic around them and never stop for nothing</li>
 <li class="test">The minimap follows your recorded route in races and drift runs</li>
-<li class="test">Bridges and flyovers: the last few bumps</li>
-<li class="test">Hillsides: finding the few spots where a fast car can drop through</li>
-<li class="test">One-click installer with an uninstaller, for Steam, Epic and Rockstar copies - to be tested on clean PCs</li>
+<li class="test">Bridges: no more dropping onto the hidden road underneath</li>
+<li class="test">Driving straight into a car stops you like it should</li>
+<li class="test">Hillsides: stopped in front of them, instead of going through</li>
+<li class="test">One-click installer with an uninstaller, for Steam, Epic and Rockstar copies - to be tested on more PCs</li>
 </ul>
 <p class="note">This list changes as testing turns up new bugs and ideas. That's normal before a release: the more gets found now, the fewer you'll run into.</p>
 </article>
 <article class="card">
 <span class="tag t-next">Next</span>
 <h3>First release</h3>
-<p>The first downloadable version, with an installer and a short setup guide.</p>
+<p>Free and open source, with an installer and a short setup guide. It will still be work in progress, so you might find some flaws.</p>
 <ul class="chk">
-<li class="test">Download page and setup guide (first draft ready)</li>
+<li class="test">Release page and setup guide</li>
+<li class="ok">Licence: use it, change it, share it and build on it, with credit</li>
 <li>Announcement on YouTube and Reddit</li>
 <li>Collecting bug reports and feedback</li>
 </ul>
@@ -257,9 +259,10 @@ ul.chk li.test::before{background:linear-gradient(90deg,var(--yel) 50%,transpare
 <li>Put back on the road after falling through the map or rolling onto the roof</li></ul></div>
 </div>
 <details class="log" id="update-log">
-<summary>Full update log <span>(191 updates since the first drive, 136 since the video)</span></summary>
+<summary>Full update log <span>(200 updates since the first drive, 145 since the video)</span></summary>
 <p class="logintro">Every change since the first drive on 17 November, newest first. The first days were the foundation: getting two games that were never made to work together to share one car, on a track built from GTA's own map. Some parts were reworked more than once until they felt right.</p>
 <!-- UPDATE LOG: add new days at the top, one line per change -->
+<div class="day"><h4>25 December</h4><ul><li>Bridges: found why they dropped and kicked your car: GTA hides a second road just under the one you see, and your tyres fell onto it. They now stay on the top one</li><li>Head-on into a car: no more plowing through, most of your speed is gone</li><li>Full speed into a mountain: you are stopped and put back in front of it, standing still</li><li>Hitting a car with the very corner of your nose or tail no longer pulls you into it</li><li>Drift tracks on the minimap: the dots you passed go away sooner, and the shortest-way line no longer takes over</li><li>A hits log notes every crash with a car, so odd ones are easy to report</li><li>The setup is remade: it needs nothing installed first besides the games, ScriptHookV and Custom Shaders Patch, and says what is missing</li><li>The setup says when the track needs a rebuild, after a Los Setto or GTA update</li><li>Los Setto will be free and open source</li></ul></div>
 <div class="day"><h4>4 December</h4><ul><li>Crashing hard into a hillside no longer drops you through it: the car is put back on top right away</li><li>Crashes with race cars: your car no longer glides past so easily, your front catches on a car and scrapes drag more</li><li>Races with traffic off: opponents really drive across the whole road on straights</li><li>Race opponents on medium are less timid around traffic</li><li>Drift tracks on the minimap: the dots keep coming while you drift wide, and only the stretch ahead shows</li><li>Falling through the map now notes exactly where the car went in, so those spots can be fixed</li><li>New: a bump log notes every jolt your car meets at speed and exactly where, so bad spots on the track are easy to report</li><li>Head-on crashes are fairer: an oncoming car no longer takes far more of the crash than you</li><li>Races with traffic off: opponents on medium and up use the whole road</li><li>Race grid: nobody is put right in front of your car any more</li><li>The minimap&#x27;s route dots stay after the start</li><li>First-person view looks straight ahead, strong by default, its switch at the top of the settings</li><li>No more being put back on the road while still tumbling after a crash</li><li>On the roof: put back on your wheels after 3 seconds stopped, time for F9 yourself first</li><li>First-person view: off, normal or strong in the quick settings, and a bit wider at high speed</li><li>The minimap shows a recorded route or drift track as a dotted line, exactly where it goes</li><li>Race opponents side by side: one gives way, instead of both slowing down and still hitting</li><li>A likely fix for a crash when linking one of the lookalike cars</li></ul></div>
 <div class="day"><h4>3 December</h4><ul><li>Race opponents no longer drive into each other or into the car they&#x27;re overtaking</li><li>Taken to a start from close by, your car is turned the right way too</li><li>Crashes on a slope no longer throw your car into the air, and clipping an oncoming car&#x27;s corner spins you round instead of speeding you up</li><li>Police holding you in can be pushed away again, with effort</li><li>First person: your own character is really hidden now</li><li>Linking from inside a building takes you outside first, then brings the car</li></ul></div>
 <div class="day"><h4>2 December</h4><ul><li>Settings menu sorted by how often you use it, with a Quick section on top; old unused settings removed</li><li>Race opponents no longer stop when a car comes the other way while they overtake</li><li>Opponents turned round in the street find their way back onto the route</li><li>Races and drift runs always put you on the start</li><li>Head-on crashes feel like it: a bus coming at you hits like a bus</li><li>Police holding you are hard to push away, and at 5 stars your car can burn</li><li>First person: no more seeing your own character</li><li>Drift zone editor: move, remove and add zones on a drift track, and make them narrower or wider</li><li>Race menu shows drift tracks in orange</li><li>Race opponents no longer stop behind traffic for no reason</li><li>Crashes: trucks push harder than cars, less bouncing off parked cars</li><li>Police cars don't blow up from one hard ram</li><li>Being T-boned spins you like it should, not just a quarter turn</li><li>The map shows a recorded route's own line in races and drift runs</li><li>Linking from inside a building puts you in the car outside</li><li>Recording a route: the keys fit the screen</li><li>Bridges and flyovers: no more potholes and missing grip</li><li>Bridges: found why some felt like potholes with no grip (a track rebuild brings the fix in)</li><li>Race opponents see traffic: they go round GTA cars and things in the road when there's room, or follow until there is</li><li>GTA damage on your car, on by default: dents and broken glass, never wrecked (switch it off in the settings)</li><li>After a GTA update the mod tells you plainly what still works, and the setup checks your GTA and ScriptHookV versions</li><li>Uninstaller: Los Setto shows up in Windows Settings > Apps; your own files are kept unless you say so</li><li>Setup finds GTA V from Steam, Epic and the Rockstar Games Launcher</li></ul></div>
