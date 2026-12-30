@@ -4,6 +4,8 @@ Roadmap and updates for Los Setto, my project that brings Assetto Corsa's drivin
 
 **Live page:** https://hebe007.github.io/AC-X-GTA-PROGRESS/
 
+**The mod itself, with the download and the setup guide:** https://github.com/Hebe007/LosSetto
+
 [Videos](https://www.youtube.com/@hebe_007) · [Reddit](https://www.reddit.com/user/Hebe007/)
 
 Single-player / offline only. Not affiliated with Rockstar Games or Kunos Simulazioni.

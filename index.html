@@ -20,20 +20,17 @@ a{color:var(--yel)}
 .hero .wrap{position:relative}
 .title{padding-bottom:clamp(120px,16vw,200px)}
 h1{font-size:clamp(38px,6vw,64px);font-weight:900;font-style:italic;color:var(--yel);background:linear-gradient(180deg,#ffd23f 15%,#ff8a2e 60%,#ff5e3a 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 5px 0 #2a0f3a) drop-shadow(0 10px 20px #0008);padding-right:.08em}
-h1 .x{color:var(--yel);text-shadow:none;font-size:.75em}
-.kick{margin:14px 0 0;font:700 clamp(18px,2.4vw,24px)/1.2 "Inter Tight",Inter,sans-serif;color:#fff;letter-spacing:-.01em}
-.kick span{color:var(--yel)}
 .lead{font-size:18px;margin:18px 0 10px;max-width:30em;color:#fff}
 .upd{display:inline-block;background:#0d0a1a99;color:var(--yel);border:1.5px solid var(--yel);font-weight:600;font-size:14px;padding:4px 11px;border-radius:6px}
 .road{position:relative;background:var(--asph);border-top:4px solid #3b3550;padding:0 max(5vw,16px);margin-inline:calc(-1*max(5vw,16px,env(safe-area-inset-left,0px)))}
 .road::before{content:"";position:absolute;left:0;right:0;top:38px;height:4px;background:repeating-linear-gradient(90deg,var(--yel) 0 34px,transparent 34px 64px);opacity:.85}
-.stops{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:20px 0 26px;position:relative}
+.stops{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;padding:20px 0 26px;position:relative}
 .stop{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
 .pin{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;background:var(--bg2);border:3px solid var(--line);color:var(--soft);position:relative;z-index:1}
 .done .pin{background:var(--pink);border-color:#ff6fbd;color:#fff}
 .now .pin{background:var(--yel);border-color:#fff3b0;color:#111;box-shadow:0 0 0 6px #ffd23f40}
 .stop>div:last-child{display:flex;flex-direction:column;gap:2px}
-.stop b{font-family:"Inter Tight";font-size:16px;line-height:1.2}
+.stop b{font-family:"Inter Tight",Inter,sans-serif;font-size:16px;line-height:1.2}
 .stop span{font-size:13px;color:var(--soft)}
 .now b{color:var(--yel)}
 .car{position:absolute;top:-30px;width:54px;height:24px;left:50%;transform:translateX(-50%) scaleX(-1)}
@@ -44,15 +41,14 @@ h2{font-size:clamp(30px,4vw,42px);font-weight:900;margin-bottom:8px}
 .card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:22px}
 .card h3{font-size:24px;font-weight:900;margin:10px 0 6px}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px}
-.t-now{background:var(--yel);color:#111}.t-next{background:var(--pink);color:#fff}.t-later{background:#3b3550;color:#fff}
+.t-now{background:var(--yel);color:#111}
 .card p{margin:0 0 12px;color:var(--soft)}
 ul.chk{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 ul.chk li{display:flex;gap:10px;align-items:baseline}
 ul.chk li::before{content:"";flex:none;width:14px;height:14px;border-radius:4px;border:2px solid var(--line);transform:translateY(2px)}
 ul.chk li.ok::before{background:var(--pink);border-color:var(--pink)}
+ul.chk li.on::before,.key i.on{background:var(--yel);border-color:var(--yel)}
 ul.chk li.test::before{background:linear-gradient(90deg,var(--yel) 50%,transparent 50%);border-color:var(--yel)}
-.card h4{font:600 13px/1.3 Inter,sans-serif;color:var(--soft);margin:16px 0 8px}
-.note{font-size:14px;color:var(--soft);margin:14px 0 0!important;padding-top:12px;border-top:1px solid var(--line)}
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin:-12px 0 22px}
 .key span{display:inline-flex;gap:6px;align-items:center}
 .key i{width:12px;height:12px;border-radius:3px;border:2px solid var(--line)}
@@ -90,13 +86,21 @@ ul.chk li.test::before{background:linear-gradient(90deg,var(--yel) 50%,transpare
 .log summary:hover{color:var(--yel)}
 .logintro{margin:0 20px 14px;color:var(--soft);font-size:14px}
 .day{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 20px;padding:14px 20px;border-top:1px solid var(--line)}
-.vid{padding:10px 20px;border-top:2px solid var(--yel);font:700 13px "Inter Tight",Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--yel)}
-.vid::before{content:"\25B6  "}
 .day h4{margin:0;font:700 15px "Inter Tight",Inter,sans-serif;color:var(--yel)}
 .day ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15px}
 .day li::marker{color:var(--pink)}
 @media(max-width:640px){.day{grid-template-columns:minmax(0,1fr)}}
 
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.btn{display:inline-block;background:var(--yel);color:#111;border:2px solid var(--yel);font:700 16px/1.2 "Inter Tight",Inter,sans-serif;padding:10px 18px;border-radius:8px;text-decoration:none}
+.btn.line{background:#0d0a1a99;color:var(--yel)}
+.btn.dark{background:#111;border-color:#111;color:var(--yel);flex:none}
+.btn:hover{filter:brightness(1.12)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.fb{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;margin-top:18px;background:var(--yel);color:#111;border-radius:14px;padding:22px 24px}
+.fb>div{flex:1 1 320px}
+.fb h3{font-size:24px;font-weight:900;margin:0 0 6px}
+.fb p{margin:0;max-width:46em}
 .card{background:linear-gradient(180deg,#1b1430,#140f24);border-color:#342a52;border-radius:14px;padding:24px}
 .card h3{font-size:26px}
 .grp h3{border-bottom-color:#e0218a99}
@@ -121,88 +125,65 @@ ul.chk li.test::before{background:linear-gradient(90deg,var(--yel) 50%,transpare
   </svg>
 <div class="wrap title">
 <h1>Los Setto</h1>
-<p class="lead">Assetto Corsa's driving physics and force feedback, in GTA V's Los Santos. This page shows what's done, what I'm working on and what's next.</p>
-<p class="lead"><strong>Out now, free and open source:</strong> <a href="https://github.com/Hebe007/LosSetto">download Los Setto on GitHub</a> or <a href="https://youtu.be/q6FHM78VGe8">watch the trailer</a>.</p>
-<span class="upd">Last updated 28 December 2026</span>
+<p class="lead">Assetto Corsa's driving physics and force feedback, in GTA V's Los Santos. This page shows what I'm working on and what's already in it.</p>
+<p class="lead"><strong>Out now, free and open source.</strong></p>
+<p class="btns"><a class="btn" href="https://github.com/Hebe007/LosSetto/releases/latest/download/GtaAcLink.zip">Download</a><a class="btn line" href="https://github.com/Hebe007/LosSetto#readme">Setup guide</a><a class="btn line" href="https://youtu.be/q6FHM78VGe8">Trailer</a></p>
+<span class="upd">Last updated 30 December 2026</span>
 </div>
 <div class="road" role="list" aria-label="Roadmap">
 <div class="stops">
 <div class="stop done" role="listitem"><div class="pin">✓</div><div><b>First drive</b><span>AC physics in Los Santos</span></div></div>
 <div class="stop done" role="listitem"><div class="pin">✓</div><div><b>Full map</b><span>All of Los Santos drivable</span></div></div>
-<div class="stop done" role="listitem"><div class="pin">✓</div><div><b>First video</b><span>Stable build shown</span></div></div>
-<div class="stop done" role="listitem"><div class="pin">✓</div><div><b>Testing &amp; improving</b><span>Weeks of driving and fixing</span></div></div>
-<div class="stop now" role="listitem">
-<svg class="car" viewBox="0 0 54 24" aria-hidden="true"><path d="M4 18 L6 11 L16 9 L22 3 L36 3 L44 10 L50 12 L51 18Z" fill="#ff3b30"/><path d="M23 5 L34 5 L40 10 L19 10Z" fill="#1b0b33"/><circle cx="14" cy="19" r="4.5" fill="#111" stroke="#ffd23f" stroke-width="2"/><circle cx="41" cy="19" r="4.5" fill="#111" stroke="#ffd23f" stroke-width="2"/><rect x="4.5" y="12" width="4" height="2.6" rx="1" fill="#ffd23f"/><rect x="47.5" y="13" width="3" height="2.4" rx="1" fill="#7a0000"/></svg>
-<div class="pin">5</div><div><b>First release</b><span>Out now, free and open source</span></div></div>
-<div class="stop" role="listitem"><div class="pin">6</div><div><b>VR</b><span>Play in a headset</span></div></div>
+<div class="stop done" role="listitem"><div class="pin">✓</div><div><b>First release</b><span>Out now, free and open source</span></div></div>
+<div class="stop now" role="listitem"><svg class="car" viewBox="0 0 54 24" aria-hidden="true"><path d="M4 18 L6 11 L16 9 L22 3 L36 3 L44 10 L50 12 L51 18Z" fill="#ff3b30"/><path d="M23 5 L34 5 L40 10 L19 10Z" fill="#1b0b33"/><circle cx="14" cy="19" r="4.5" fill="#111" stroke="#ffd23f" stroke-width="2"/><circle cx="41" cy="19" r="4.5" fill="#111" stroke="#ffd23f" stroke-width="2"/><rect x="4.5" y="12" width="4" height="2.6" rx="1" fill="#ffd23f"/><rect x="47.5" y="13" width="3" height="2.4" rx="1" fill="#7a0000"/></svg><div class="pin">4</div><div><b>Feedback &amp; bug reports</b><span>Fixing what you run into</span></div></div>
+<div class="stop now" role="listitem"><div class="pin">5</div><div><b>Controllers</b><span>Drive with a gamepad</span></div></div>
+<div class="stop now" role="listitem"><div class="pin">6</div><div><b>Custom races</b><span>Ramps, jumps and opponents</span></div></div>
+<div class="stop now" role="listitem"><div class="pin">7</div><div><b>VR</b><span>Play in a headset</span></div></div>
 </div>
 </div>
 </section>
 
 <section class="band">
 <div class="wrap">
-<h2>Roadmap</h2>
-<p class="sub">The first version is out. The next big goal is VR, with updates based on your feedback along the way.</p>
-<div class="key"><span><i class="ok"></i>Done</span><span><i class="test"></i>Built, being tested</span><span><i></i>To do</span></div>
+<h2>Working on now</h2>
+<p class="sub">The first version is out. These are next, with fixes for what you report in between.</p>
+<div class="key"><span><i class="test"></i>Built, being tested</span><span><i class="on"></i>Being worked on</span><span><i></i>To do</span></div>
 <div class="phases">
 <article class="card">
-<span class="tag t-now">Keeps going</span>
-<h3>Testing &amp; improving</h3>
-<p>Driving it a lot, fixing what comes up and adding what's missing.</p>
-<h4>Done recently</h4>
+<span class="tag t-now">Being tested</span>
+<h3>Controller support</h3>
+<p>Driving with a gamepad, the way you're used to in GTA.</p>
 <ul class="chk">
-<li class="ok">Off-road: dirt roads drive like gravel, grass harder to climb</li>
-<li class="ok">Put back on the road after falling through the map or rolling onto the roof</li>
-<li class="ok">Steering measured on every car: a short calibration when you get in, wheels matching yours</li>
-<li class="ok">Rev needle right on every dial (set by eye where needed)</li>
-<li class="ok">Big jumps land cleanly, bridge joints fixed</li>
-<li class="ok">The GTA car can look like your AC car (Shift+F8), or pick any GTA car in the settings menu</li>
-<li class="ok">Settings menu sorted by how often you use it, with a Quick section on top</li>
-<li class="ok">Pushing cars feels right, vans, trucks and trains have real weight</li>
-<li class="ok">Races start on a grid, no jumping the start, four difficulty levels</li>
-<li class="ok">Best race times per car, name and delete your own routes</li>
-<li class="ok">Rewind key: back a few seconds after a crash</li>
-<li class="ok">Drift score keeps your combos and your total, scrapes no longer cost the combo</li>
-<li class="ok">New: drift tracks with drift zones, a zone editor and a best score per car</li>
-<li class="ok">Your GTA car takes dents and broken glass (on by default, never wrecked), and GTA's repair and mod shops work on it</li>
-<li class="ok">Remote control: get out and drive the empty car from Assetto Corsa; on foot, F8 brings the car to you</li>
-<li class="ok">Police that keep up with fast cars and across fields, box you in and set up roadblocks; 5 stars can wreck you</li>
-<li class="ok">Speed effects: blur and road shake, a speed-boost look, and a first-person view that widens with speed</li>
-<li class="ok">Crashes with traffic: T-bones spin you, head-ons and trucks hit like they should</li>
-<li class="ok">Races: opponents that see the traffic around them and never stop for nothing</li>
-<li class="ok">Bridges: no more dropping onto the hidden road underneath</li>
-<li class="ok">Full speed into a mountain: put back in front of it</li>
-<li class="ok">The minimap follows your recorded route in races and drift runs</li>
-<li class="ok">Scraping past cars and clipping their corners: no speed boost, no wild spins</li>
-</ul>
-<h4>Working on now</h4>
-<ul class="chk">
-<li class="test">One-click installer with an uninstaller, for Steam, Epic and Rockstar copies - to be tested on more PCs</li>
-</ul>
-<p class="note">This list changes as testing turns up new bugs and ideas. Found something? <a href="https://github.com/Hebe007/LosSetto/issues">Tell me on GitHub</a>, with what happened and where.</p>
-</article>
-<article class="card">
-<span class="tag t-now">Out now</span>
-<h3>First release</h3>
-<p>Free and open source, with an installer and a setup guide: <a href="https://github.com/Hebe007/LosSetto">get it on GitHub</a>. It's still work in progress, so you might find some flaws.</p>
-<ul class="chk">
-<li class="ok">Download and setup guide</li>
-<li class="ok">Licence: use it, change it, share it and build on it, with credit</li>
-<li class="ok">Trailer on YouTube</li>
-<li class="ok">Update on Reddit</li>
-<li>Collecting bug reports and feedback</li>
+<li class="test">The brake trigger also reverses once you stand still</li>
+<li class="test">No more double buttons: changing gear or pulling the handbrake doesn't set off something in GTA as well</li>
+<li class="on">Trying it out with players</li>
 </ul>
 </article>
 <article class="card">
-<span class="tag t-next">Next</span>
+<span class="tag t-now">Being worked on</span>
+<h3>Custom races</h3>
+<p>GTA's custom races, with their ramps and big jumps, on Assetto Corsa's physics.</p>
+<ul class="chk">
+<li class="test">Racing them against opponents</li>
+<li class="test">Adding and removing races yourself, without any technical steps</li>
+<li class="on">Driving them all and fixing what comes up</li>
+</ul>
+</article>
+<article class="card">
+<span class="tag t-now">Being worked on</span>
 <h3>VR support</h3>
-<p>The most requested feature so far: driving through Los Santos in a VR headset.</p>
+<p>The most requested feature so far: driving through Los Santos in a headset.</p>
 <ul class="chk">
+<li class="on">Finding out what works best</li>
 <li>VR working in first person</li>
 <li>Comfort and performance tuning</li>
-<li>Updates based on your feedback</li>
 </ul>
 </article>
+</div>
+<div class="fb">
+<div><h3>Feedback &amp; bug reports</h3>
+<p>Los Setto is still work in progress, so you may find some flaws. Tell me what happened and where, and it goes on the list.</p></div>
+<a class="btn dark" href="https://github.com/Hebe007/LosSetto/issues">Report it on GitHub</a>
 </div>
 <div class="pace">
 <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="none" stroke="#ffd23f" stroke-width="4"/><path d="M28 14 V28 L37 34" fill="none" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/></svg>
@@ -213,57 +194,61 @@ ul.chk li.test::before{background:linear-gradient(90deg,var(--yel) 50%,transpare
 
 <section class="band alt">
 <div class="wrap">
-<h2>New since the first video</h2>
-<p class="sub">Everything that changed after the YouTube video, grouped by topic.</p>
+<h2>What's in it now</h2>
+<p class="sub">All of this is in the version you can download today.</p>
 <div class="changes">
-<div class="grp"><h3>Steering</h3><ul>
-<li>GTA's front wheels follow your wheel evenly</li>
-<li>No more full lock too early or barely turning</li>
-<li>Full lock comes together with your car's</li>
-<li>Measured on every car: a short calibration sweep when you get in, also standing still</li></ul></div>
-<div class="grp"><h3>Dashboard</h3><ul>
-<li>GTA's rev needle and speedometer show the AC car's real rpm and speed</li>
-<li>Each car's rev dial is set once and remembered</li>
-<li>The needle can be set by eye for any dial</li></ul></div>
-<div class="grp"><h3>Police chases</h3><ul>
-<li>Pursuit cars that ram, box you in and keep up with fast cars (stronger the quicker your car)</li>
-<li>Break their sight and they search: get out of the search area to escape</li>
-<li>They follow you off-road too, straight across country</li>
-<li>Heavy crashes wreck police cars or set them on fire</li>
-<li>Roadblocks and spike strips, up to 5 stars as the chase heats up</li>
-<li>Escape them or get busted, with a head start from standstill</li></ul></div>
+<div class="grp"><h3>Driving &amp; steering</h3><ul>
+<li>Assetto Corsa's physics and force feedback, with any AC car</li>
+<li>GTA's front wheels follow yours evenly, up to full lock</li>
+<li>Measured on every car: a short calibration when you get in</li>
+<li>Real fuel use, with GTA's gas stations</li>
+<li>Option: tyres that are always warm</li></ul></div>
+<div class="grp"><h3>Dashboard &amp; view</h3><ul>
+<li>GTA's rev needle and speedometer show your car's real rpm and speed</li>
+<li>Telemetry panel with pedals, tyres and fuel</li>
+<li>Motion blur and road shake that grow with speed (or off)</li>
+<li>A first-person view that widens with speed</li>
+<li>Triple screens, with Nvidia Surround</li></ul></div>
 <div class="grp"><h3>Races</h3><ul>
 <li>Starting grid, held until GO, four difficulty levels</li>
-<li>Random fields of similar cars, opponents follow the GPS line</li>
-<li>Best times per car, name and delete routes, teleport to the start</li>
-<li>Rewind key after a crash</li>
-<li>Opponents brake for real corners, stay close as a pack and fight for position</li>
-<li>No driving away at the front: the cars behind keep up, and pass on either side</li></ul></div>
-<div class="grp"><h3>Off-road &amp; terrain</h3><ul>
-<li>Dirt roads and paths drive like loose gravel, grass and sand have their own feel</li>
-<li>Smoother off-road terrain, still bumpy like the real thing</li>
-<li>Bridge joints and tunnels no longer throw you up or stop you dead</li></ul></div>
-<div class="grp"><h3>Crashes &amp; traffic</h3><ul>
-<li>Gentler glancing hits, no huge spins from clipped wheels</li>
-<li>Cars scraping along each other drag and turn</li>
-<li>Pushing cars and knocked-over fences feels right</li>
-<li>Your GTA car takes dents and broken glass, and GTA's shops repair it</li></ul></div>
+<li>Opponents brake for real corners, watch the traffic and fight for position</li>
+<li>Record your own routes, with best times per car</li>
+<li>The minimap follows your route</li>
+<li>Rewind a few seconds after a crash</li></ul></div>
+<div class="grp"><h3>Police chases</h3><ul>
+<li>Pursuit cars that ram, box you in and keep up with fast cars, off-road too</li>
+<li>Roadblocks and spike strips, up to 5 stars as the chase heats up</li>
+<li>Break their sight and leave the search area to escape, or get busted</li></ul></div>
 <div class="grp"><h3>Drift</h3><ul>
-<li>Drift tracks: record a route with drift zones, chase your best score on it per car</li>
-<li>Zone editor: move, add and remove zones, make them narrower or wider</li></ul></div>
-<div class="grp"><h3>Vehicles &amp; settings</h3><ul>
-<li>Vans, trucks, buses and trains get real weight and top speed</li>
-<li>Settings menu sorted by use, with a Quick section on top; traffic and pedestrian sliders</li>
-<li>Remote control: get out and drive the empty car from Assetto Corsa</li>
-<li>Speed effects: motion blur and road shake growing with speed (adjustable, or off)</li>
-<li>A GTA car like your AC car on Shift+F8, and a tidier settings menu</li>
-<li>Brake lights, warm tyres option, drift score and total saved</li>
-<li>Put back on the road after falling through the map or rolling onto the roof</li></ul></div>
+<li>A score with combos, and a total that's kept</li>
+<li>Drift tracks with zones, and a best score per car</li>
+<li>Zone editor: move, add, remove and resize them</li></ul></div>
+<div class="grp"><h3>Map &amp; off-road</h3><ul>
+<li>All of Los Santos, tunnels included</li>
+<li>Dirt roads drive like loose gravel, grass and sand have their own feel</li>
+<li>Big jumps land cleanly, bridges no longer drop or kick your car</li>
+<li>Put back on the road after a fall through the map, a roll or a mountainside</li></ul></div>
+<div class="grp"><h3>Crashes &amp; traffic</h3><ul>
+<li>T-bones spin you, head-ons and trucks hit like they should</li>
+<li>Scraping past cars: no speed boost, no wild spins</li>
+<li>Pushing cars feels right, fences give way</li>
+<li>Your GTA car takes dents and broken glass, and GTA's shops repair it</li></ul></div>
+<div class="grp"><h3>Cars &amp; settings</h3><ul>
+<li>A GTA car that looks like your AC car (Shift+F8), or pick any other</li>
+<li>Vans, trucks, buses and trains with real weight</li>
+<li>Get out and drive the empty car from Assetto Corsa</li>
+<li>Settings menu (F6) while you drive, and every key can be changed</li></ul></div>
+<div class="grp"><h3>Download &amp; setup</h3><ul>
+<li>Free and open source: use it, change it and share it, with credit</li>
+<li>An installer and an uninstaller, for Steam, Epic and Rockstar copies</li>
+<li>The setup says what's missing and what to do about it</li>
+<li>Updating keeps your settings and your track</li></ul></div>
 </div>
 <details class="log" id="update-log">
-<summary>Full update log <span>(228 updates since the first drive, 173 since the video)</span></summary>
+<summary>Full update log <span>(230 updates since the first drive)</span></summary>
 <p class="logintro">Every change since the first drive on 17 November, newest first. The first days were the foundation: getting two games that were never made to work together to share one car, on a track built from GTA's own map. Some parts were reworked more than once until they felt right.</p>
 <!-- UPDATE LOG: add new days at the top, one line per change -->
+<div class="day"><h4>30 December</h4><ul><li>Being tested, not out yet: driving with a controller. The brake trigger also reverses like in GTA, A, B, X and Y only do what they do in Assetto Corsa, and you hold Y to get out</li></ul></div>
 <div class="day"><h4>28 December</h4><ul><li>Version 0.1.3 is out: unzip the new download, close both games and run its setup; your settings and track stay</li><li>Shift+F8 works in a car too: it changes into the GTA car that looks most like your Assetto Corsa car, on the spot</li><li>Linking on a slope no longer pushes your car into the road</li><li>F8 on foot no longer puts the car around you or inside the car you just left</li></ul></div>
 <div class="day"><h4>27 December</h4><ul><li>Downloaded the wrong file? GitHub&#x27;s green Code button gives you the source code, not the finished mod: its setup now says so, with the link to the right download</li><li>Version 0.1.2: the install guide named the wrong Script Hook V file for GTA V Enhanced (it needs xinput1_4.dll); the guide is fixed and the setup now checks it</li><li>Version 0.1.1 is out: unzip the new download, close both games and run its setup; your settings and track stay</li><li>Change every key in the game: F6, Keys (handy when another mod uses the same one)</li><li>The setup warns when Assetto Corsa would be silent or slow behind GTA, and the guide says what to change</li><li>Triple screens confirmed by a player, with Nvidia Surround</li></ul></div>
 <div class="day"><h4>26 December</h4><ul><li>About 50 GTA cars no longer ask for the last number on their rev dial</li><li>Los Setto is out: free and open source, with an installer</li><li>The setup leaves nothing behind in Windows' search list</li><li>A full check of everything before the release: ten problems fixed, none in how the car drives</li><li>New players start races on medium instead of hard</li><li>A new route never gets the name of one you already have, so best times can&#x27;t mix</li><li>Settings and records are kept with any Windows user name</li><li>The setup finds games in more folders, and no longer stops because of a drive that isn&#x27;t plugged in</li><li>Rebuilding the track after a GTA update is more reliable</li><li>Scraping past a car going your way no longer leaves you slightly faster than before</li><li>Scraping past a car&#x27;s corner no longer drags you further into it</li><li>A car hitting your side or tail turns you round, instead of mostly shoving you</li><li>Handbrake turn, tail into another car: your car bounces back</li><li>Telemetry panel: the pedal lines are thin again with quick throttle changes</li><li>First person no longer ends up at the door when you get back into your car</li><li>No more speed boost from scraping past other cars: a scrape costs you a little speed now</li><li>Clipping a car&#x27;s corner no longer spins you round wildly</li><li>The install guide explains step by step how to install Script Hook V, Content Manager and Custom Shaders Patch</li></ul></div>
@@ -277,7 +262,6 @@ ul.chk li.test::before{background:linear-gradient(90deg,var(--yel) 50%,transpare
 <div class="day"><h4>28 November</h4><ul><li>Speed effects: motion blur and a light road shake grow with your speed, adjustable in the settings (or off)</li><li>Race opponents no longer turn round and ram you after you crash or spin</li><li>Police don&#x27;t turn round after a spin either, and come straight at you across country when you leave the road</li><li>Drift: scraping past a wall or car no longer loses your combo, only a real crash or spin does</li><li>Off-road reworked: dirt roads drive like loose gravel, grass and sand each have their own feel</li><li>Bridge joints and tunnels no longer throw you up or stop you dead</li><li>Police chases reworked, Need for Speed style: ramming, boxing in, searching when they lose sight of you</li><li>Heavy crashes wreck police cars or set them on fire; roadblocks from 4 stars, spike strips at 5</li><li>The chase heats up by itself, up to 5 stars</li><li>Races reworked with a race director: opponents brake for real corners, run your pace and fight for position</li><li>Your gap to the car ahead and behind shown in seconds</li><li>Steering measured on every car with a short calibration sweep when you get in</li><li>Races start on a grid and your car is held until GO</li><li>Four race levels: easy, medium, hard and chaotic</li><li>Random fields of similar cars (tuners, sports, muscle, super)</li><li>Best time per route for every AC car</li><li>Rewind key: back about 5 seconds after a crash</li><li>Harder highway races, police keep up better</li><li>No rolling away when you teleport to a race start on a slope</li><li>Steering keeps working when standing still</li><li>Rev needle can be set by eye for any dial, from trucks to 10,000 rpm cars</li><li>Trains, lawnmowers, golf carts and forklifts each get their own weight and top speed</li><li>Drift: new start angle, combos banked on reset, drift total saved and resettable</li></ul></div>
 <div class="day"><h4>27 November</h4><ul><li>Rev needle worked out from test photos and lands on the right number</li><li>Each car&#x27;s rev dial is asked once and remembered</li><li>Steering reworked several times: evenly matched, smooth towards full lock, new Wheel turn setting</li><li>Police chase reworked: pursuit cars come from behind you and keep up with fast cars</li><li>Harder races, opponents come back sooner when left behind</li><li>Name, rename and delete your race routes</li><li>Pushing cars feels right: easier slow pushes, no more cars shooting away</li><li>Hold the arrow keys to scroll in all menus</li><li>Settings and race menus reorganised in one look</li></ul></div>
 <div class="day"><h4>26 November</h4><ul><li>Working dashboard: GTA&#x27;s rev needle and speedometer show the AC car&#x27;s real rpm and speed</li><li>GTA&#x27;s front wheels turn as far as the AC car&#x27;s</li><li>Own police pursuit with ramming and boxing in</li><li>Vans, trucks and buses get real weight and top speed</li><li>Races: teleport to the start, opponents follow the GPS line, stuck cars recover</li><li>Crashes: no huge spins from clipped wheels, gentler glancing hits, scraping cars drag and turn</li><li>Brake lights, traffic and pedestrian sliders, warm tyres option</li><li>Trainer-style settings menu</li><li>Standing against trees and concrete no longer glitches</li></ul></div>
-<div class="vid">First video</div>
 <div class="day"><h4>23–25 November</h4><ul><li>Off-road drivable: dirt, gravel, grass and sand no longer stop you dead</li><li>Much lighter on memory: about 0.5 GB instead of 16 GB, for nearly the same terrain</li><li>The track file several times smaller, without losing detail</li><li>Rocky slopes and mountain sides stay solid with the lighter track</li><li>Falling through the map is caught faster, before AC moves the car itself</li><li>Fences and gates can be knocked over, and knocking things over is felt as a hit</li><li>Gates and fences give way properly instead of letting the car slide through</li><li>Airport stair trucks are solid</li><li>Drift angle bar</li></ul></div>
 <div class="day"><h4>22 November</h4><ul><li>Settings menu (F6): change everything live while driving, saved automatically</li><li>Telemetry panel: gear, speed, real rpm, pedals, tyres, fuel and more, size and position adjustable</li><li>Pedal graph of the last 4 seconds in the telemetry panel</li><li>Races (F11): time trials, best times with live splits, circuits with laps, opponent difficulty</li><li>Checkpoint times in every race, and off-road checkpoints (airport, fields)</li><li>Drift scoring with a combo multiplier, best combo saved</li><li>Real fuel use: a route to the nearest gas station when you run low, refuel at the pump with your character&#x27;s money</li><li>All 26 gas stations shown on the map</li><li>Off-centre hits spin your car, and GTA cars you hit get shoved and spun too</li><li>Crashes use each GTA vehicle&#x27;s own weight: motorbikes get knocked about, trucks shove cars aside</li><li>No more occasional huge shove at the first moment of a crash</li><li>Trainer teleports work while driving</li><li>Groundwork for an easy install: automatic builds and a ready-made player package</li></ul></div>
 <div class="day"><h4>21 November</h4><ul><li>Spike strips and shot tyres burst the same tyre in AC, and stay burst in GTA</li><li>Police chase on F10</li><li>Street races against GTA drivers on F11: to the map waypoint</li><li>Record your own race routes by driving them, then race them</li><li>Race results saved</li><li>All keys can be changed</li></ul></div>
